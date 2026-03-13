@@ -1,0 +1,63 @@
+---
+import type { FigureEntry } from "../lib/storyboards";
+import { renderInlineMath } from "../lib/renderInlineMath";
+import { withBase } from "../lib/site";
+
+interface Props {
+  figure: FigureEntry;
+}
+
+const { figure } = Astro.props;
+const captionHtml = renderInlineMath(figure.caption);
+const imageSrc = withBase(figure.publicPath);
+---
+
+<figure class="figure-panel">
+  <img src={imageSrc} alt={figure.alt} loading="lazy" />
+  <figcaption>
+    <span class="figure-chip">Chapter {figure.chapterNumber}</span>
+    <span set:html={captionHtml}></span>
+  </figcaption>
+</figure>
+
+<style>
+  .figure-panel {
+    margin: 0;
+    display: grid;
+    gap: 0.85rem;
+    padding: 1rem;
+    border-radius: 1.4rem;
+    background:
+      linear-gradient(180deg, rgba(255, 246, 232, 0.96), rgba(255, 255, 255, 0.96)),
+      var(--panel);
+    border: 1px solid rgba(147, 91, 45, 0.16);
+    box-shadow: 0 24px 55px rgba(68, 42, 17, 0.08);
+  }
+
+  .figure-panel img {
+    width: 100%;
+    display: block;
+    border-radius: 1rem;
+    background: white;
+  }
+
+  .figure-panel figcaption {
+    display: grid;
+    gap: 0.45rem;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+
+  .figure-chip {
+    display: inline-flex;
+    width: fit-content;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(189, 97, 47, 0.12);
+    color: var(--accent-strong);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>

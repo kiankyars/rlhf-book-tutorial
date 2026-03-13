@@ -1,0 +1,86 @@
+<section class="template-card">
+  <div class="template-heading">
+    <p class="eyebrow">Companion diagram</p>
+    <h2>Instruction tuning as a message stack</h2>
+    <p>The chapter has no source figure, so this page uses one helper visual to make the conversation contract explicit while keeping the rest of the page concise.</p>
+  </div>
+
+  <div class="stack">
+    <article class="stack-card system">
+      <span>System</span>
+      <p>Define high-level behavior, policy, and guardrails.</p>
+    </article>
+    <article class="stack-card user">
+      <span>User</span>
+      <p>Provide the task, context, or question that the assistant must answer.</p>
+    </article>
+    <article class="stack-card assistant">
+      <span>Assistant</span>
+      <p>Produce the demonstration target that SFT trains the model to imitate.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .template-card {
+    display: grid;
+    gap: 1.35rem;
+    padding: 1.65rem;
+    border-radius: 1.8rem;
+    background:
+      radial-gradient(circle at top left, rgba(32, 129, 118, 0.13), transparent 24%),
+      linear-gradient(180deg, rgba(247, 255, 251, 0.94), rgba(255, 252, 246, 0.96));
+    border: 1px solid rgba(34, 118, 100, 0.16);
+    box-shadow: 0 24px 55px rgba(30, 62, 49, 0.1);
+  }
+
+  .template-heading h2 {
+    margin: 0.2rem 0 0.5rem;
+    font-size: clamp(1.5rem, 2vw, 1.95rem);
+  }
+
+  .template-heading p:last-child {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .stack {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .stack-card {
+    padding: 1rem 1.1rem;
+    border-radius: 1.15rem;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  .stack-card span {
+    display: inline-flex;
+    margin-bottom: 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    font-weight: 700;
+  }
+
+  .stack-card p {
+    margin: 0;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .stack-card.system {
+    background: rgba(215, 243, 238, 0.9);
+  }
+
+  .stack-card.user {
+    background: rgba(255, 244, 220, 0.92);
+  }
+
+  .stack-card.assistant {
+    background: rgba(255, 235, 227, 0.95);
+  }
+</style>

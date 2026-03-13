@@ -1,0 +1,73 @@
+---
+import FigurePanel from "./FigurePanel.astro";
+import type { FigureEntry, StoryboardSection } from "../lib/storyboards";
+
+interface Props {
+  section: StoryboardSection;
+  figures?: FigureEntry[];
+}
+
+const { section, figures = [] } = Astro.props;
+---
+
+<section class="concept-section">
+  <div class="concept-copy">
+    <h2>{section.title}</h2>
+    <div class="concept-points">
+      {section.points.map((point) => <p>{point}</p>)}
+    </div>
+  </div>
+
+  {figures.length > 0 && (
+    <div class:list={["concept-figures", figures.length === 1 ? "single" : "grid"]}>
+      {figures.map((figure) => <FigurePanel figure={figure} />)}
+    </div>
+  )}
+</section>
+
+<style>
+  .concept-section {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.6rem;
+    border-radius: 1.75rem;
+    background:
+      radial-gradient(circle at top right, rgba(242, 200, 141, 0.16), transparent 28%),
+      linear-gradient(180deg, rgba(255, 252, 246, 0.94), rgba(255, 248, 238, 0.9));
+    border: 1px solid rgba(143, 96, 39, 0.12);
+    box-shadow: 0 22px 50px rgba(68, 42, 17, 0.07);
+  }
+
+  .concept-copy h2 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.45rem, 1.9vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .concept-points {
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .concept-points p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .concept-figures {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .concept-figures.grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+
+  @media (min-width: 1000px) {
+    .concept-section {
+      padding: 1.9rem;
+    }
+  }
+</style>

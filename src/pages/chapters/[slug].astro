@@ -1,0 +1,55 @@
+---
+import ConceptSection from "../../components/ConceptSection.astro";
+import InstructionTemplateCard from "../../components/InstructionTemplateCard.astro";
+import PipelineMap from "../../components/PipelineMap.astro";
+import ReviewQuiz from "../../components/ReviewQuiz.astro";
+import StoryboardLayout from "../../layouts/StoryboardLayout.astro";
+import {
+  chapterLabel,
+  getFiguresForStoryboard,
+  splitFigures,
+  storyboards
+} from "../../lib/storyboards";
+import { withBase } from "../../lib/site";
+
+export function getStaticPaths() {
+  return storyboards.map((storyboard) => ({
+    params: { slug: storyboard.slug },
+    props: { storyboard }
+  }));
+}
+
+const { storyboard } = Astro.props;
+const figures = getFiguresForStoryboard(storyboard);
+const groups = splitFigures(figures, storyboard.sections.length);
+const activeChapter = storyboard.sourceChapters[storyboard.sourceChapters.length - 1];
+---
+
+<StoryboardLayout title={`${storyboard.title} | RLHF Storyboards`} summary={storyboard.summary}>
+  <article class="storyboard-page">
+    <header class="page-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">{chapterLabel(storyboard.sourceChapters)}</p>
+        <h1>{storyboard.title}</h1>
+        <p class="lede">{storyboard.summary}</p>
+      </div>
+      <aside class="hero-aside">
+        <p class="eyebrow">Core takeaway</p>
+        <p>{storyboard.practice}</p>
+        <a href={withBase(`/chapters/${storyboard.slug}/#review`)}>Jump to review</a>
+      </aside>
+    </header>
+
+    <PipelineMap current={activeChapter} />
+
+    {storyboard.slug === "instruction-fine-tuning" && <InstructionTemplateCard />}
+
+    <div class="storyboard-flow">
+      {storyboard.sections.map((section, index) => (
+        <ConceptSection section={section} figures={groups[index]} />
+      ))}
+    </div>
+
+    <ReviewQuiz quiz={storyboard.quiz} />
+  </article>
+</StoryboardLayout>

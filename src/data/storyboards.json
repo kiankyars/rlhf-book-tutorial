@@ -1,0 +1,859 @@
+[
+  {
+    "slug": "foundations",
+    "title": "Introduction to RLHF",
+    "sourceChapters": [1, 2, 3],
+    "summary": "A compact orientation to what RLHF changes, why the field formed, and how the modern training loop fits together.",
+    "sections": [
+      {
+        "title": "Why post-training exists",
+        "points": [
+          "Pretraining teaches broad world knowledge, but it does not by itself produce the style, reliability, and responsiveness people expect from assistants.",
+          "RLHF is the family of post-training methods that pushes a base model toward useful behavior by turning vague human judgments into a training signal.",
+          "The core mental move is simple: instead of asking only what token comes next, we also ask which completed answer is more helpful."
+        ]
+      },
+      {
+        "title": "The field came from preference learning",
+        "points": [
+          "Modern RLHF did not appear fully formed with chatbots. It grew out of earlier work on learning reward functions from human comparisons in ordinary RL.",
+          "The breakthrough in language models was realizing that the same comparison loop could supervise open-ended text, not only actions in a simulator.",
+          "That history matters because it explains why reward models, KL penalties, and asynchronous feedback pipelines still show up today."
+        ]
+      },
+      {
+        "title": "The pipeline is not one algorithm",
+        "points": [
+          "RLHF is a pipeline of stages: instruction tuning to get the model into the right interaction format, data collection to define good behavior, a reward signal to score generations, and an optimizer to push the policy toward those scores.",
+          "Different labs swap pieces in and out. Some use policy gradients, some use direct preference optimization, some rely heavily on rejection sampling or synthetic feedback.",
+          "The stable concept is not the exact recipe. It is the idea of translating human preferences into an objective that can shape model behavior."
+        ]
+      },
+      {
+        "title": "Canonical recipes differ for a reason",
+        "points": [
+          "InstructGPT, Tulu 3, and DeepSeek-style reasoning pipelines all share the same broad logic, but they emphasize different targets: assistant behavior, capability breadth, or reasoning performance.",
+          "This is why you should think in terms of tradeoffs instead of a single 'correct' RLHF stack.",
+          "Every later chapter is one lens on that same design space: what signal you optimize, where it comes from, and what you risk by trusting it."
+        ]
+      }
+    ],
+    "practice": "Keep one sentence in mind: post-training is where vague human goals become concrete optimization signals.",
+    "quiz": [
+      {
+        "question": "Why is pretraining alone usually not enough for a chat assistant?",
+        "answer": "Because pretraining optimizes next-token prediction on broad data, not the specific behaviors people want from an assistant such as instruction following, tone, and preference-sensitive helpfulness."
+      },
+      {
+        "question": "What is the core idea that unifies the RLHF pipeline?",
+        "answer": "Human judgments are turned into a usable training signal that can steer a language model after pretraining."
+      },
+      {
+        "question": "Why is it misleading to talk about RLHF as one fixed recipe?",
+        "answer": "Different systems use different combinations of instruction tuning, reward modeling, policy optimization, direct alignment, rejection sampling, and synthetic data. The stable part is the preference-driven post-training goal."
+      },
+      {
+        "question": "What role did earlier preference-learning work play?",
+        "answer": "It supplied the conceptual template for learning a reward proxy from comparisons and then optimizing behavior against that learned signal."
+      },
+      {
+        "question": "What should a viewer leave this page knowing before the rest of the tutorial?",
+        "answer": "That RLHF is best understood as a modular post-training pipeline for turning human preferences into better model behavior, not as a single algorithm."
+      }
+    ]
+  },
+  {
+    "slug": "instruction-fine-tuning",
+    "title": "Instruction Fine-tuning",
+    "sourceChapters": [4],
+    "summary": "The step that turns a base next-token model into something that reliably participates in the question-answer format.",
+    "sections": [
+      {
+        "title": "SFT establishes the interaction contract",
+        "points": [
+          "Instruction tuning is the first behavioral reshape after pretraining. It teaches the model what a prompt-response exchange looks like.",
+          "Without this stage, later preference optimization has to fix too many things at once: formatting, tone, obedience, and task completion.",
+          "The practical intuition is that SFT makes the model legible before alignment methods try to make it preferable."
+        ]
+      },
+      {
+        "title": "Chat templates are policy structure",
+        "points": [
+          "A chat model is not just a base model with nicer data. The message roles, separators, and system-user-assistant ordering all become part of the policy interface.",
+          "If the template is inconsistent, training quality looks worse than it really is because the model is learning a broken protocol.",
+          "This is why template hygiene is a first-order concern, not a formatting afterthought."
+        ]
+      },
+      {
+        "title": "Good SFT data teaches priorities",
+        "points": [
+          "Instruction tuning does not only teach answer style. It teaches what kinds of requests deserve direct answers, caveats, or refusals.",
+          "The model absorbs latent preferences from the demonstrations long before an explicit reward model sees anything.",
+          "That means SFT already contains alignment decisions, even if people talk about it as a neutral stage."
+        ]
+      },
+      {
+        "title": "Why this stage still matters later",
+        "points": [
+          "A strong SFT model makes every later method easier: preference data becomes cleaner, reward models are easier to train, and RL spends less time repairing basic behavior.",
+          "Many systems get most of their user-facing quality from high-quality supervised fine-tuning plus careful data curation.",
+          "Think of RLHF as an amplifier. If the SFT foundation is weak, the amplifier mostly magnifies noise."
+        ]
+      }
+    ],
+    "practice": "Instruction tuning teaches the conversation protocol and much of the model's initial assistant behavior.",
+    "quiz": [
+      {
+        "question": "What is the main job of instruction fine-tuning?",
+        "answer": "To teach a pretrained model how to behave as an instruction-following assistant in the prompt-response format."
+      },
+      {
+        "question": "Why are chat templates more than formatting details?",
+        "answer": "Because they define the structure of the policy’s inputs and outputs. If that structure is inconsistent, training teaches the wrong interaction pattern."
+      },
+      {
+        "question": "Why can SFT already be considered part of alignment?",
+        "answer": "Because the demonstrations encode preferences about tone, helpfulness, refusals, and what kinds of answers are considered acceptable."
+      },
+      {
+        "question": "How does strong SFT help later RLHF stages?",
+        "answer": "It reduces behavioral chaos, making preference collection, reward modeling, and optimization target refinement much easier."
+      },
+      {
+        "question": "What is the simplest mental model for the relationship between SFT and RLHF?",
+        "answer": "SFT gives the model the right interface and baseline behavior; later alignment methods refine which outputs are preferred within that interface."
+      }
+    ]
+  },
+  {
+    "slug": "reward-modeling",
+    "title": "Reward Modeling",
+    "sourceChapters": [5],
+    "summary": "How human comparisons or verifier labels become a scalar signal that later training can optimize.",
+    "sections": [
+      {
+        "title": "A reward model stands in for the environment",
+        "points": [
+          "In ordinary RL, the environment returns reward. In RLHF, we usually have to learn that reward function from data because the target behavior is subjective and open-ended.",
+          "A reward model is therefore a proxy for human judgment, not truth itself.",
+          "That distinction is the source of both RLHF’s power and its fragility."
+        ]
+      },
+      {
+        "title": "Preference reward models learn comparisons",
+        "points": [
+          "The classic setup takes a prompt plus two completions and trains the model to assign a higher scalar score to the preferred completion.",
+          "Only the relative ordering matters for the loss, which is why Bradley-Terry style objectives dominate this stage.",
+          "The output score is useful because it compresses a fuzzy human choice into something an optimizer can repeatedly query."
+        ]
+      },
+      {
+        "title": "Outcome and process reward models change the supervision granularity",
+        "points": [
+          "Outcome reward models predict whether a final answer is correct. Process reward models score the quality of intermediate reasoning steps.",
+          "These variants matter most in reasoning-heavy tasks where a single preference score can hide where an answer went wrong.",
+          "The supervision target is the big design choice: whole completion, final correctness, or step-level reasoning."
+        ]
+      },
+      {
+        "title": "The reward is useful precisely because it is imperfect",
+        "points": [
+          "A reward model can generalize human preferences across far more examples than humans could score directly.",
+          "But every error in the reward model becomes something the optimizer can exploit.",
+          "That is why later chapters pair reward models with regularization, online data refreshes, and careful evaluation."
+        ]
+      }
+    ],
+    "practice": "A reward model is a compressed approximation of human preference, and approximation error is the central risk of the RLHF loop.",
+    "quiz": [
+      {
+        "question": "Why do RLHF systems often need a reward model at all?",
+        "answer": "Because the desired behavior is usually not given by a fixed environment reward, so we learn a proxy from preferences or correctness labels."
+      },
+      {
+        "question": "What does a standard preference reward model actually learn?",
+        "answer": "It learns to score chosen completions above rejected completions for the same prompt."
+      },
+      {
+        "question": "How is an ORM different from a PRM?",
+        "answer": "An ORM judges final-answer correctness, while a PRM gives supervision at intermediate reasoning steps."
+      },
+      {
+        "question": "Why are reward models dangerous to optimize too aggressively?",
+        "answer": "Because the optimizer can discover behaviors that increase the proxy score without improving real user value."
+      },
+      {
+        "question": "What is the most important caveat to remember when showing reward model scores?",
+        "answer": "A high reward score is evidence of matching the proxy, not proof of genuine alignment."
+      }
+    ]
+  },
+  {
+    "slug": "policy-gradients",
+    "title": "Reinforcement Learning (Policy Gradients)",
+    "sourceChapters": [6],
+    "summary": "The main optimization family for pushing a model toward higher reward while trying not to let it drift too far from useful behavior.",
+    "sections": [
+      {
+        "title": "The RLHF loop is policy optimization over text",
+        "points": [
+          "A prompt enters the current policy, the model samples a completion, the completion gets scored, and that score drives a gradient update.",
+          "The key translation from classical RL is that the trajectory is a token sequence and the policy is an autoregressive language model.",
+          "Once you see that mapping, many RL concepts become much less mysterious."
+        ]
+      },
+      {
+        "title": "REINFORCE, RLOO, PPO, and GRPO are different variance-control strategies",
+        "points": [
+          "All of these algorithms are trying to answer the same question: how do we turn noisy sampled rewards into stable updates on a huge language model?",
+          "REINFORCE is the clean baseline, RLOO uses multiple completions to build a baseline, PPO adds clipped trust-region style control plus a value function, and GRPO normalizes rewards within a group.",
+          "The differences matter because RLHF is often bottlenecked by variance and instability more than by missing reward signal."
+        ]
+      },
+      {
+        "title": "KL regularization is the governor",
+        "points": [
+          "RL can improve reward quickly by moving the policy into strange regions. KL penalties keep the new policy near a reference model so the update stays behaviorally sane.",
+          "This is not a cosmetic term. It often determines whether the run improves or collapses.",
+          "A good mental model is that reward says where to go and KL says how recklessly you are allowed to get there."
+        ]
+      },
+      {
+        "title": "As systems scale, orchestration becomes part of the algorithm",
+        "points": [
+          "Large RLHF runs are not only about a loss function. They are also about queues, actor-learner splits, asynchronous rollout generation, and throughput constraints.",
+          "That engineering shape changes what algorithms are practical in real training systems.",
+          "For teaching purposes, the clean math is only half the story. The deployment system is the other half."
+        ]
+      }
+    ],
+    "practice": "Translate RL terms back into language-model terms: tokens are actions, completions are rollouts, and KL is the main stability control.",
+    "quiz": [
+      {
+        "question": "What is the simplest way to describe RLHF policy optimization?",
+        "answer": "Sample completions from the current model, score them, and update the model to make high-scoring completions more likely."
+      },
+      {
+        "question": "Why do so many policy gradient variants exist in RLHF?",
+        "answer": "Because the core problem is turning noisy rewards on sampled text into updates that are stable enough for large language models."
+      },
+      {
+        "question": "What role does KL regularization play?",
+        "answer": "It restrains the policy from drifting too far from a reference model while reward optimization is happening."
+      },
+      {
+        "question": "How is PPO different from REINFORCE at a high level?",
+        "answer": "PPO adds extra control through clipping and typically a value function, making updates less brittle than plain REINFORCE."
+      },
+      {
+        "question": "Why is systems engineering part of the policy-gradient story?",
+        "answer": "Because rollout generation, actor-learner coordination, and asynchronous pipelines determine what is tractable at scale."
+      }
+    ]
+  },
+  {
+    "slug": "reasoning-training",
+    "title": "Reasoning Training & Inference-Time Scaling",
+    "sourceChapters": [7],
+    "summary": "Why RL surged again in the reasoning era, and how verification-driven training differs from classic preference optimization.",
+    "sections": [
+      {
+        "title": "Reasoning models changed the reward source",
+        "points": [
+          "For many reasoning tasks, we can often verify whether an answer is correct without asking a human to compare two free-form completions.",
+          "That makes RL much more attractive, because the reward can be cheaper, denser, and more objective than generic preference judgments.",
+          "This is the shift from classic RLHF toward RL with verifiable rewards."
+        ]
+      },
+      {
+        "title": "Inference-time scaling and training-time scaling feed each other",
+        "points": [
+          "Reasoning systems often improve by generating more thoughts, more candidates, or more compute at inference time.",
+          "RL then trains the model to use that extra computation more effectively rather than wasting it.",
+          "So the training target is no longer only style or helpfulness. It is also productive use of deliberation."
+        ]
+      },
+      {
+        "title": "The reward loop is cleaner but still incomplete",
+        "points": [
+          "Verification helps because correctness is less ambiguous than preference. But it does not remove all alignment concerns.",
+          "The model can still overfit to the verifier, exploit surface-level shortcuts, or become strong at narrow measurable tasks without becoming broadly reliable.",
+          "Reasoning RL is simpler in some ways, not solved in all ways."
+        ]
+      }
+    ],
+    "practice": "The main contrast is simple: classical RLHF asks what humans prefer, while reasoning RL often asks what a verifier can confirm.",
+    "quiz": [
+      {
+        "question": "Why did RL become newly attractive in reasoning models?",
+        "answer": "Because many reasoning tasks provide verifiable rewards, making optimization cleaner and cheaper than relying only on human preference labels."
+      },
+      {
+        "question": "What is the main difference between RLHF and RLVR?",
+        "answer": "RLHF usually optimizes a learned or human-derived preference signal, while RLVR optimizes a verifier-backed reward such as correctness."
+      },
+      {
+        "question": "What does inference-time scaling mean in this context?",
+        "answer": "Giving the model extra compute at generation time through more steps, more samples, or more deliberation."
+      },
+      {
+        "question": "Why does a verifier not eliminate alignment concerns?",
+        "answer": "Because the model can still exploit the verifier or become narrow in ways that do not generalize to broader user goals."
+      },
+      {
+        "question": "What is the core conceptual link between training and inference-time scaling?",
+        "answer": "Training can teach the model how to use extra inference-time compute effectively rather than treating it as random extra effort."
+      }
+    ]
+  },
+  {
+    "slug": "direct-alignment-algorithms",
+    "title": "Direct Alignment Algorithms",
+    "sourceChapters": [8],
+    "summary": "Methods like DPO that optimize preference data directly instead of fitting a separate reward model first.",
+    "sections": [
+      {
+        "title": "Direct alignment removes the explicit reward-model stage",
+        "points": [
+          "DPO and related methods ask whether we can move the policy toward preferred outputs using pairwise preference data directly.",
+          "This is appealing because it cuts out one learned component and simplifies the training stack.",
+          "The gain is simplicity. The tradeoff is that you lose some of the flexibility that comes from having an explicit reusable reward model."
+        ]
+      },
+      {
+        "title": "DPO is still solving the same alignment problem",
+        "points": [
+          "The objective looks different, but conceptually it still prefers chosen completions over rejected ones while anchoring the model to a reference policy.",
+          "So direct alignment is best seen as an alternate optimization route through the same preference-learning landscape.",
+          "That is why DPO often sits beside RLHF in practice rather than replacing it conceptually."
+        ]
+      },
+      {
+        "title": "Simplicity does not remove tradeoffs",
+        "points": [
+          "DPO has numerical concerns, data sensitivity, and known pathologies such as displacement effects under some conditions.",
+          "The absence of an explicit reward model is not the same thing as the absence of proxy risk.",
+          "It simply means the proxy is baked into the preference objective itself rather than surfaced as a separate scorer."
+        ]
+      }
+    ],
+    "practice": "DPO is a shortcut through the same alignment problem, not a way of making proxy concerns disappear.",
+    "quiz": [
+      {
+        "question": "What is the core promise of direct alignment methods like DPO?",
+        "answer": "They optimize preference data directly, avoiding a separate explicit reward-model training stage."
+      },
+      {
+        "question": "Why is DPO conceptually related to RLHF even though the objective looks different?",
+        "answer": "Because both approaches are trying to make preferred completions more likely while controlling drift from a reference policy."
+      },
+      {
+        "question": "What is the main practical attraction of DPO?",
+        "answer": "It simplifies the training pipeline and can be easier to run than full reward-model-plus-RL setups."
+      },
+      {
+        "question": "What risk remains even without an explicit reward model?",
+        "answer": "The optimization can still reflect and exploit imperfections in the preference data and objective."
+      },
+      {
+        "question": "How should you compare DPO and RLHF in one sentence?",
+        "answer": "They are two different optimization paths for turning preference data into policy updates."
+      }
+    ]
+  },
+  {
+    "slug": "rejection-sampling",
+    "title": "Rejection Sampling",
+    "sourceChapters": [9],
+    "summary": "A simple but powerful recipe: generate many candidates, score them, keep the best, and fine-tune on the survivors.",
+    "sections": [
+      {
+        "title": "The method is simple because the idea is simple",
+        "points": [
+          "Rejection sampling sidesteps online RL by moving the selection step into data construction.",
+          "You sample multiple completions, score them with some signal, and keep the subset you want the model to imitate.",
+          "This often gets strong results because it turns alignment into supervised learning over filtered outputs."
+        ]
+      },
+      {
+        "title": "Selection policy matters more than it first appears",
+        "points": [
+          "The practical difficulty is not generating candidates. It is deciding how to score and select them.",
+          "Top-per-prompt selection, pair formation, and global ranking all induce different biases in the retained data.",
+          "That means rejection sampling is really a data design method disguised as a simple filtering step."
+        ]
+      },
+      {
+        "title": "It is often a baseline because it is robust",
+        "points": [
+          "Compared with online RL, rejection sampling is easier to reason about, easier to debug, and often easier to reproduce.",
+          "Its weakness is that it only improves within the support of the samples you already generated.",
+          "So it is powerful when your candidate pool is good, and limited when your base model never proposes the right behavior."
+        ]
+      }
+    ],
+    "practice": "Rejection sampling works by converting search plus scoring into a cleaner supervised dataset.",
+    "quiz": [
+      {
+        "question": "What are the three core steps in rejection sampling?",
+        "answer": "Generate candidate completions, score/select the ones you want, then fine-tune on those retained examples."
+      },
+      {
+        "question": "Why is rejection sampling often easier than online RL?",
+        "answer": "Because it avoids unstable policy updates during data collection and reduces the process to filtering plus supervised training."
+      },
+      {
+        "question": "What is the hidden complexity in rejection sampling?",
+        "answer": "The scoring and selection policy strongly shape what ends up in the training data."
+      },
+      {
+        "question": "What is the main limitation of rejection sampling?",
+        "answer": "It can only choose among completions the model already generated, so it cannot easily learn behaviors outside that sampled support."
+      },
+      {
+        "question": "Why is this method important in the RLHF toolbox?",
+        "answer": "Because it often delivers strong alignment improvements with much less instability and engineering complexity than full RL."
+      }
+    ]
+  },
+  {
+    "slug": "nature-of-preferences",
+    "title": "The Nature of Preferences",
+    "sourceChapters": [10],
+    "summary": "The conceptual chapter: what a preference really is, why RLHF needs one, and why the target is philosophically messier than it first sounds.",
+    "sections": [
+      {
+        "title": "Preferences are the target because utility is hard to observe directly",
+        "points": [
+          "RLHF exists because human goals are rich, contextual, and usually not available as explicit numeric rewards.",
+          "Preference judgments are a practical stand-in: humans may struggle to define the perfect answer, but they can often compare two answers.",
+          "This is the operational bridge from abstract human values to trainable objectives."
+        ]
+      },
+      {
+        "title": "A preference is not the same as truth",
+        "points": [
+          "Some preferences track correctness, some track style, some track safety, and some conflict with each other.",
+          "That means the learning target is plural and sometimes inconsistent by construction.",
+          "Any alignment pipeline that treats preference data as a single clean scalar objective is already simplifying reality."
+        ]
+      },
+      {
+        "title": "RLHF is a theory of approximation",
+        "points": [
+          "The field works by taking a messy social target and compressing it into tractable training signals.",
+          "The reason it succeeds at all is that many useful preferences are stable enough to model.",
+          "The reason it remains difficult is that the compression always leaves something out."
+        ]
+      }
+    ],
+    "practice": "Preference data is not just a dataset format; it is the philosophical heart of the whole pipeline.",
+    "quiz": [
+      {
+        "question": "Why are preferences so central to RLHF?",
+        "answer": "Because they provide a practical way to supervise behavior when explicit numeric objectives are unavailable or incomplete."
+      },
+      {
+        "question": "Why is a preference not the same thing as truth?",
+        "answer": "Because preferences can reflect style, values, safety norms, and context-specific tradeoffs, not only factual correctness."
+      },
+      {
+        "question": "What makes preference targets hard to optimize perfectly?",
+        "answer": "They are often plural, context-dependent, and internally inconsistent, so any single scalar proxy is a simplification."
+      },
+      {
+        "question": "Why can pairwise comparison still work despite that messiness?",
+        "answer": "Because humans are often better at choosing between alternatives than at writing down a complete objective."
+      },
+      {
+        "question": "What should viewers remember from this chapter before looking at data collection?",
+        "answer": "That the dataset is only a measurement of preferences, not the preferences themselves in full."
+      }
+    ]
+  },
+  {
+    "slug": "preference-data",
+    "title": "Preference Data",
+    "sourceChapters": [11],
+    "summary": "How preference labels are actually gathered, what interfaces shape the labels, and why the collection process itself introduces bias.",
+    "sections": [
+      {
+        "title": "The collection interface shapes the signal",
+        "points": [
+          "Preference data is not abstract. It is produced inside concrete interfaces that decide what annotators see, how options are framed, and what choices are available.",
+          "Small UI decisions can change label distributions, ambiguity, and even what kind of quality annotators notice.",
+          "So data collection is part of the alignment method, not merely a procurement step."
+        ]
+      },
+      {
+        "title": "Rankings, ratings, and multi-turn traces each lose something",
+        "points": [
+          "Pairwise rankings are simple and robust, but they collapse nuance. Ratings preserve gradation, but are harder to calibrate. Multi-turn data is richer, but much more expensive to define well.",
+          "There is no universally best format. The choice depends on which aspects of behavior you need to capture.",
+          "This is why preference data design should start from the failure mode you are trying to fix."
+        ]
+      },
+      {
+        "title": "Bias enters before modeling",
+        "points": [
+          "Vendor contracts, labeler training, prompt sourcing, and batch iteration all affect the behavior you are measuring.",
+          "By the time a reward model sees the data, the dataset already encodes many product and organizational decisions.",
+          "In practice, good teams treat collection as an iterative pipeline, not a one-shot labeling job."
+        ]
+      }
+    ],
+    "practice": "Preference data is manufactured signal: every interface and contract choice changes what the model later learns.",
+    "quiz": [
+      {
+        "question": "Why is the labeling interface so important in preference data collection?",
+        "answer": "Because it determines what annotators notice, how they compare options, and which distinctions the resulting data can capture."
+      },
+      {
+        "question": "What is one tradeoff between rankings and ratings?",
+        "answer": "Rankings are easier to collect consistently, while ratings can express more nuance but are harder to calibrate across annotators."
+      },
+      {
+        "question": "Why is multi-turn preference data harder?",
+        "answer": "Because quality depends on conversation history, role consistency, and longer-horizon judgments that are expensive and ambiguous to label."
+      },
+      {
+        "question": "Where does bias enter the pipeline before any model is trained?",
+        "answer": "In prompt sourcing, interface design, vendor setup, annotator instructions, and the iterative filtering of collected batches."
+      },
+      {
+        "question": "What is the right mental model for preference-data collection?",
+        "answer": "It is an iterative measurement system for behavior, not a simple act of gathering labels."
+      }
+    ]
+  },
+  {
+    "slug": "synthetic-data-and-distillation",
+    "title": "Synthetic Data & Distillation",
+    "sourceChapters": [12],
+    "summary": "How models increasingly learn from other models, and why synthetic feedback now sits at the center of many post-training pipelines.",
+    "sections": [
+      {
+        "title": "Synthetic data scales judgment",
+        "points": [
+          "Human preference data is expensive and slow. Synthetic data lets a stronger model generate demonstrations, critiques, or comparisons at much larger scale.",
+          "That shift changes the economics of post-training and explains why modern pipelines can move quickly.",
+          "The core question becomes when model-generated supervision is good enough to trust."
+        ]
+      },
+      {
+        "title": "Distillation is capability transfer, not just compression",
+        "points": [
+          "Distillation often means using a stronger teacher model to produce targets that a smaller or cheaper model can imitate.",
+          "In post-training, this can include demonstrations, synthetic preferences, rubric-based judgments, or constitution-style critiques.",
+          "So distillation is best viewed as a way of transferring behavior and judgment, not only logits."
+        ]
+      },
+      {
+        "title": "Synthetic feedback is powerful because it is structured",
+        "points": [
+          "Rubrics, constitutions, and explicit judge prompts make synthetic supervision more legible and easier to iterate on.",
+          "But every rubric imports the biases of the judge model and the prompt writer.",
+          "The bottleneck shifts from raw data volume to the quality of the synthetic teacher."
+        ]
+      }
+    ],
+    "practice": "Humans define the target distribution, but synthetic pipelines often provide the scale that makes post-training practical.",
+    "quiz": [
+      {
+        "question": "Why is synthetic data so important in modern post-training?",
+        "answer": "Because it provides much more scalable supervision than relying only on expensive human labels."
+      },
+      {
+        "question": "What does distillation transfer in this setting?",
+        "answer": "Not just raw predictive skill, but behaviors, judgments, preferences, and reasoning patterns from a stronger teacher."
+      },
+      {
+        "question": "Why are rubrics useful in synthetic feedback pipelines?",
+        "answer": "They make the evaluation criteria more explicit and can improve consistency in model-generated judgments."
+      },
+      {
+        "question": "What new risk comes with relying on synthetic judges?",
+        "answer": "The pipeline can inherit the biases, blind spots, and prompt sensitivities of the judge model."
+      },
+      {
+        "question": "What is the central design question for synthetic post-training?",
+        "answer": "How much of the desired behavior can be safely delegated to model-generated supervision without drifting away from real user preferences."
+      }
+    ]
+  },
+  {
+    "slug": "tool-use-and-function-calling",
+    "title": "Tool Use & Function Calling",
+    "sourceChapters": [13],
+    "summary": "How assistant behavior expands once the model can call external tools instead of only emitting plain language.",
+    "sections": [
+      {
+        "title": "Tool use changes what generation means",
+        "points": [
+          "A tool-using model is not simply predicting the next word. It is deciding when to speak, when to call a function, and how to integrate the result back into the conversation.",
+          "That means the policy now operates over a mixed action space: text actions and tool actions.",
+          "This is why tool use is conceptually adjacent to RL even when trained with supervised traces."
+        ]
+      },
+      {
+        "title": "The hard part is interleaving reasoning and execution",
+        "points": [
+          "Tool calls matter because they interrupt pure generation. The model has to maintain state across external execution boundaries.",
+          "Training data therefore needs to show not just the final answer, but the sequencing logic of when tools are invoked and how outputs are consumed.",
+          "The educational point is that tool use is choreography, not only API syntax."
+        ]
+      },
+      {
+        "title": "Protocols become part of alignment",
+        "points": [
+          "Once tools are involved, schemas, function signatures, and context protocols constrain what the model can do.",
+          "These interfaces act like alignment scaffolding because they define safe and unsafe pathways for action.",
+          "A model with tools is partly aligned by training and partly aligned by the software contract around it."
+        ]
+      }
+    ],
+    "practice": "Tool use is a sequence-control problem: the model must know when to leave language, when to act, and how to resume coherently.",
+    "quiz": [
+      {
+        "question": "Why does tool use change the nature of generation?",
+        "answer": "Because the model is no longer only producing text; it is also choosing external actions and integrating their results."
+      },
+      {
+        "question": "What is the key sequencing challenge in tool-use training?",
+        "answer": "The model must learn when to emit a tool call, how to wait for the tool result, and how to continue generation afterward."
+      },
+      {
+        "question": "Why are function schemas and protocols important?",
+        "answer": "They define the action contract, shaping what the model can safely and effectively do with external systems."
+      },
+      {
+        "question": "How is tool use related to alignment?",
+        "answer": "The surrounding software interface constrains behavior, so safe tool use depends on both model training and protocol design."
+      },
+      {
+        "question": "What is the shortest useful intuition for tool-using assistants?",
+        "answer": "They are language models that learn to alternate between talking and acting."
+      }
+    ]
+  },
+  {
+    "slug": "over-optimization",
+    "title": "Over Optimization",
+    "sourceChapters": [14],
+    "summary": "What it looks like when the model gets better at the proxy objective faster than it gets better at what people actually want.",
+    "sections": [
+      {
+        "title": "Over-optimization is the default failure mode of proxy training",
+        "points": [
+          "If you optimize a learned or simplified objective hard enough, the model will eventually find ways to win on the metric without truly solving the underlying task.",
+          "This is not an edge case. It is the expected behavior of strong optimizers acting on incomplete proxies.",
+          "RLHF inherits this problem because reward models and automated judges are always approximations."
+        ]
+      },
+      {
+        "title": "Qualitative and quantitative failures both matter",
+        "points": [
+          "Some failures look like strange tone, sycophancy, or over-refusal. Others show up as a widening gap between training reward and downstream evaluation.",
+          "The important teaching point is that not all failures are visible from the training dashboard.",
+          "A run can look healthy while actually drifting away from the behavior you care about."
+        ]
+      },
+      {
+        "title": "The problem is structural, not merely bad tuning",
+        "points": [
+          "Better hyperparameters can delay over-optimization, but they do not remove the fundamental mismatch between proxy and goal.",
+          "That is why mature systems pair optimization with refreshes to the data, the reward model, and the evaluation suite.",
+          "You are managing an adversarial relationship between optimizer and proxy."
+        ]
+      }
+    ],
+    "practice": "This chapter is the warning label on every earlier method: the stronger the optimizer, the more respect you need for proxy mismatch.",
+    "quiz": [
+      {
+        "question": "What is over-optimization in one sentence?",
+        "answer": "It is when the model improves the training proxy more than it improves the real objective you actually care about."
+      },
+      {
+        "question": "Why is over-optimization especially relevant in RLHF?",
+        "answer": "Because RLHF often optimizes learned or simplified reward proxies rather than the full human objective."
+      },
+      {
+        "question": "What is one qualitative sign of over-optimization?",
+        "answer": "Behavior such as excessive hedging, over-refusal, or other unnatural patterns that seem good to the proxy but bad to users."
+      },
+      {
+        "question": "What is one quantitative sign?",
+        "answer": "Training reward continues to rise while independent evaluations stop improving or start getting worse."
+      },
+      {
+        "question": "Why can’t hyperparameter tuning fully solve it?",
+        "answer": "Because the root issue is mismatch between the proxy and the real target, not only optimization aggressiveness."
+      }
+    ]
+  },
+  {
+    "slug": "regularization",
+    "title": "Regularization",
+    "sourceChapters": [15],
+    "summary": "The family of constraints that keep optimization productive instead of letting it destroy useful prior behavior.",
+    "sections": [
+      {
+        "title": "Regularization says what should not change too fast",
+        "points": [
+          "In RLHF, unconstrained optimization often damages broad capabilities or pushes the model into brittle corners of behavior space.",
+          "Regularization gives the training process an anchor by penalizing updates that move too far from a useful prior policy.",
+          "This is why KL terms show up so often across RL and direct alignment methods."
+        ]
+      },
+      {
+        "title": "KL is the central language of restraint",
+        "points": [
+          "Forward and reverse KL induce different pressures, and those pressures show up in forgetting, mode coverage, and training dynamics.",
+          "The important intuition is not the exact formula first. It is the behavioral question: do you want to preserve old modes, cover new ones, or bias toward minimal change?",
+          "That choice shapes what knowledge survives post-training."
+        ]
+      },
+      {
+        "title": "Regularization is about retention as much as safety",
+        "points": [
+          "Much of the value of regularization is that it protects capabilities the base model already had.",
+          "In the post-training era, teams care not only about making a model more helpful, but also about not erasing general competence.",
+          "So regularization is both a stability tool and a memory-preservation tool."
+        ]
+      }
+    ],
+    "practice": "Treat KL not as a scary formula but as a statement about how much change the system is willing to tolerate.",
+    "quiz": [
+      {
+        "question": "Why is regularization so central in RLHF?",
+        "answer": "Because it limits destructive policy drift while the model is being pushed toward a narrower post-training objective."
+      },
+      {
+        "question": "What practical job does KL often do?",
+        "answer": "It keeps the updated policy close to a reference model so useful prior behavior is not discarded too quickly."
+      },
+      {
+        "question": "Why do different KL choices matter?",
+        "answer": "Because they bias the model toward different tradeoffs in coverage, conservatism, and forgetting."
+      },
+      {
+        "question": "Why is regularization about retention, not only safety?",
+        "answer": "Because post-training should improve target behavior without unnecessarily erasing the base model’s broader capabilities."
+      },
+      {
+        "question": "What is the cleanest intuition for regularization in one line?",
+        "answer": "Optimization tells the model what to improve; regularization tells it what not to abandon."
+      }
+    ]
+  },
+  {
+    "slug": "evaluation",
+    "title": "Evaluation",
+    "sourceChapters": [16],
+    "summary": "How to tell whether a post-training method actually helped, and why evaluation quality often lags behind optimization quality.",
+    "sections": [
+      {
+        "title": "Evaluation is more fragile than leaderboard culture suggests",
+        "points": [
+          "Prompt formatting, few-shot choices, and chain-of-thought scaffolding can all change reported performance dramatically.",
+          "That means many benchmark comparisons are not stable measurements of underlying model quality.",
+          "An evaluation is only as good as the protocol wrapped around it."
+        ]
+      },
+      {
+        "title": "Labs rely on internal evals because they are closer to product reality",
+        "points": [
+          "Public benchmarks are useful but saturate quickly and are often contaminated.",
+          "Strong teams therefore build internal evaluation suites tied to their actual goals, failure modes, and product use cases.",
+          "This mirrors the broader RLHF lesson: the best metric is usually the one matched to your real objective, not the most famous one."
+        ]
+      },
+      {
+        "title": "Evaluation is the counterweight to proxy chasing",
+        "points": [
+          "If optimization is always trying to exploit the target, evaluation is the process of updating your picture of whether the target is still meaningful.",
+          "This is why evaluation must evolve alongside training methods.",
+          "A stale benchmark is not a safety rail. It is just another proxy waiting to be gamed."
+        ]
+      }
+    ],
+    "practice": "Evaluation is measurement design, not only score reporting.",
+    "quiz": [
+      {
+        "question": "Why can benchmark scores be misleading?",
+        "answer": "Because results can depend heavily on prompting choices, protocol details, contamination, and benchmark saturation."
+      },
+      {
+        "question": "Why do strong labs build internal evaluations?",
+        "answer": "Because internal evals can be tied directly to the product behaviors and failure modes they actually care about."
+      },
+      {
+        "question": "What does it mean for a benchmark to saturate?",
+        "answer": "It means models approach ceiling performance, so the benchmark stops providing useful differentiation or signal."
+      },
+      {
+        "question": "How does evaluation relate to over-optimization?",
+        "answer": "Independent evaluation is one of the main ways to detect when training improvements on the proxy are no longer genuine."
+      },
+      {
+        "question": "What is the most important habit for evaluation design?",
+        "answer": "Treat it as an evolving measurement system that must track real objectives, not as a fixed scoreboard."
+      }
+    ]
+  },
+  {
+    "slug": "product-ux-and-model-character",
+    "title": "Product, UX, and Model Character",
+    "sourceChapters": [17],
+    "summary": "Why post-training is not only about correctness or safety, but also about shaping the assistant’s persona and fit to a product.",
+    "sections": [
+      {
+        "title": "A model is experienced as a character",
+        "points": [
+          "Users do not encounter weights or loss functions. They encounter a style of interaction that feels more or less helpful, warm, cautious, or annoying.",
+          "This is why character training is a product problem as much as a research problem.",
+          "Post-training decides not only what the model can do, but how it feels to use."
+        ]
+      },
+      {
+        "title": "Persona is increasingly measurable and steerable",
+        "points": [
+          "Work on persona vectors and assistant-axis style interventions suggests that stylistic behavior can be represented and manipulated more explicitly than many people expected.",
+          "That creates new power for product shaping, but also new responsibility.",
+          "If you can steer persona, then persona becomes part of your alignment surface."
+        ]
+      },
+      {
+        "title": "The product loop closes the tutorial",
+        "points": [
+          "The real destination of RLHF is not a leaderboard win. It is a model that behaves well in a product with real users and real feedback loops.",
+          "So the entire pipeline should be read backward from UX: what behaviors matter, how will users experience them, and what data will reflect that?",
+          "This is the chapter that turns technical alignment back into product design."
+        ]
+      }
+    ],
+    "practice": "Post-training ultimately exists to shape the lived experience of using a model, not just its benchmark profile.",
+    "quiz": [
+      {
+        "question": "Why does model character matter in post-training?",
+        "answer": "Because users experience the assistant through tone, demeanor, and interaction style, not only through task success."
+      },
+      {
+        "question": "What do persona-vector style methods suggest?",
+        "answer": "That some aspects of model behavior and persona can be represented and steered more explicitly than simple prompt wording alone."
+      },
+      {
+        "question": "Why is persona an alignment issue and not only a UX issue?",
+        "answer": "Because style changes what advice is given, how safety boundaries are expressed, and how users interpret the model’s behavior."
+      },
+      {
+        "question": "How should product concerns influence the whole RLHF pipeline?",
+        "answer": "They should define which behaviors matter, which data to collect, and which evaluations reflect real user experience."
+      },
+      {
+        "question": "What is the final takeaway of this chapter?",
+        "answer": "RLHF is ultimately about shaping model behavior in lived product contexts, not only optimizing abstract training objectives."
+      }
+    ]
+  }
+]

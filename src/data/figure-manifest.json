@@ -1,0 +1,452 @@
+[
+  {
+    "id": "fig:rlhf-basic",
+    "alt": "A rendition of the early, three stage RLHF process with SFT, a reward model, and then optimization.",
+    "caption": "A rendition of the early, three stage RLHF process with SFT, a reward model, and then optimization.",
+    "chapterNumber": 1,
+    "chapterFile": "01-introduction.md",
+    "sourcePath": "images/rlhf-basic.png",
+    "publicPath": "/book-images/rlhf-basic.png",
+    "order": 0
+  },
+  {
+    "id": "fig:rlhf_timeline",
+    "alt": "Timeline of key developments in RLHF discussed in this chapter, from early work on RL from preferences through the adoption of RLHF in large language models.",
+    "caption": "Timeline of key developments in RLHF discussed in this chapter, from early work on RL from preferences through the adoption of RLHF in large language models.",
+    "chapterNumber": 2,
+    "chapterFile": "02-related-works.md",
+    "sourcePath": "images/rlhf_timeline.png",
+    "publicPath": "/book-images/rlhf_timeline.png",
+    "order": 0
+  },
+  {
+    "id": "fig:rlhf_schematic",
+    "alt": "The core RLHF loop from Christiano et al. (2017): the reward predictor is trained asynchronously from comparisons of trajectory segments, and the agent maximizes predicted reward.",
+    "caption": "The core RLHF loop from Christiano et al. (2017): the reward predictor is trained asynchronously from comparisons of trajectory segments, and the agent maximizes predicted reward.",
+    "chapterNumber": 2,
+    "chapterFile": "02-related-works.md",
+    "sourcePath": "images/rlhf_schematic.png",
+    "publicPath": "/book-images/rlhf_schematic.png",
+    "order": 1
+  },
+  {
+    "id": "fig:rl",
+    "alt": "Standard RL loop",
+    "caption": "Standard RL loop",
+    "chapterNumber": 3,
+    "chapterFile": "03-training-overview.md",
+    "sourcePath": "images/rl.png",
+    "publicPath": "/book-images/rl.png",
+    "order": 0
+  },
+  {
+    "id": "fig:thermostat-equation",
+    "alt": "Each term in the trajectory distribution (@eq:rl_dynam) mapped to the thermostat RL example.",
+    "caption": "Each term in the trajectory distribution (@eq:rl_dynam) mapped to the thermostat RL example.",
+    "chapterNumber": 3,
+    "chapterFile": "03-training-overview.md",
+    "sourcePath": "images/thermostat_equation.png",
+    "publicPath": "/book-images/thermostat_equation.png",
+    "order": 1
+  },
+  {
+    "id": "fig:cartpole",
+    "alt": "CartPole environment showing state variables ($x$, $\\dot{x}$, $\\theta$, $\\dot{\\theta}$) and actions ($\\pm F$).",
+    "caption": "CartPole environment showing state variables ($x$, $\\dot{x}$, $\\theta$, $\\dot{\\theta}$) and actions ($\\pm F$).",
+    "chapterNumber": 3,
+    "chapterFile": "03-training-overview.md",
+    "sourcePath": "images/cartpole.png",
+    "publicPath": "/book-images/cartpole.png",
+    "order": 2
+  },
+  {
+    "id": "fig:rlhf",
+    "alt": "Standard RLHF loop",
+    "caption": "Standard RLHF loop",
+    "chapterNumber": 3,
+    "chapterFile": "03-training-overview.md",
+    "sourcePath": "images/rlhf.png",
+    "publicPath": "/book-images/rlhf.png",
+    "order": 3
+  },
+  {
+    "id": "fig:rlhf-basic-repeat",
+    "alt": "A rendition of the early, three stage RLHF process with SFT, a reward model, and then optimization.",
+    "caption": "A rendition of the early, three stage RLHF process with SFT, a reward model, and then optimization.",
+    "chapterNumber": 3,
+    "chapterFile": "03-training-overview.md",
+    "sourcePath": "images/rlhf-basic.png",
+    "publicPath": "/book-images/rlhf-basic.png",
+    "order": 4
+  },
+  {
+    "id": "fig:rlhf-complex",
+    "alt": "A rendition of modern post-training with many rounds.",
+    "caption": "A rendition of modern post-training with many rounds.",
+    "chapterNumber": 3,
+    "chapterFile": "03-training-overview.md",
+    "sourcePath": "images/rlhf-complex.png",
+    "publicPath": "/book-images/rlhf-complex.png",
+    "order": 5
+  },
+  {
+    "id": "fig:tulu-3",
+    "alt": "A summary of the Tülu 3 recipe with target skills and multi-step training recipe. Lambert et al. 2024, License CC-BY.",
+    "caption": "A summary of the Tülu 3 recipe with target skills and multi-step training recipe. Lambert et al. 2024, License CC-BY.",
+    "chapterNumber": 3,
+    "chapterFile": "03-training-overview.md",
+    "sourcePath": "images/tulu3.png",
+    "publicPath": "/book-images/tulu3.png",
+    "order": 6
+  },
+  {
+    "id": "fig:rm-role-in-rlhf",
+    "alt": "The reward model in RLHF plays the role of the environment component that returns rewards in standard RL. The key difference is that in RLHF, we get to control and learn this reward function from human preferences, rather than having it fixed by the environment.",
+    "caption": "The reward model in RLHF plays the role of the environment component that returns rewards in standard RL. The key difference is that in RLHF, we get to control and learn this reward function from human preferences, rather than having it fixed by the environment.",
+    "chapterNumber": 5,
+    "chapterFile": "05-reward-models.md",
+    "sourcePath": "images/rlhf-overview.png",
+    "publicPath": "/book-images/rlhf-overview.png",
+    "order": 0
+  },
+  {
+    "id": "fig:pref_rm_training",
+    "alt": "Training a preference reward model requires pairs of chosen and rejected completions. The model computes a scalar score at the end-of-sequence (EOS) token for each, and the contrastive loss depends only on the score difference between the two.",
+    "caption": "Training a preference reward model requires pairs of chosen and rejected completions. The model computes a scalar score at the end-of-sequence (EOS) token for each, and the contrastive loss depends only on the score difference between the two.",
+    "chapterNumber": 5,
+    "chapterFile": "05-reward-models.md",
+    "sourcePath": "images/pref_rm_training.png",
+    "publicPath": "/book-images/pref_rm_training.png",
+    "order": 1
+  },
+  {
+    "id": "fig:orm_inference",
+    "alt": "At inference time, an outcome reward model outputs per-token correctness probabilities. Prompt tokens are masked (e.g., label=-100), while completion tokens each receive a probability indicating whether the model believes the response leads to a correct answer.",
+    "caption": "At inference time, an outcome reward model outputs per-token correctness probabilities. Prompt tokens are masked (e.g., label=-100), while completion tokens each receive a probability indicating whether the model believes the response leads to a correct answer.",
+    "chapterNumber": 5,
+    "chapterFile": "05-reward-models.md",
+    "sourcePath": "images/orm_inference.png",
+    "publicPath": "/book-images/orm_inference.png",
+    "order": 2
+  },
+  {
+    "id": "fig:orm_training",
+    "alt": "Training an outcome reward model uses offline labels from a verifier or dataset (e.g., all 1s for correct completions). Each completion token is trained with binary cross-entropy against the outcome label, and per-token probabilities are aggregated into a final score for verification, filtering, or reranking.",
+    "caption": "Training an outcome reward model uses offline labels from a verifier or dataset (e.g., all 1s for correct completions). Each completion token is trained with binary cross-entropy against the outcome label, and per-token probabilities are aggregated into a final score for verification, filtering, or reranking.",
+    "chapterNumber": 5,
+    "chapterFile": "05-reward-models.md",
+    "sourcePath": "images/orm_training.png",
+    "publicPath": "/book-images/orm_training.png",
+    "order": 3
+  },
+  {
+    "id": "fig:prm_training_inference",
+    "alt": "Process reward models provide supervision only at step boundaries (e.g., newline tokens). Each step receives a 3-class label: correct (+1), neutral (0), or incorrect (-1). All other tokens are masked during training.",
+    "caption": "Process reward models provide supervision only at step boundaries (e.g., newline tokens). Each step receives a 3-class label: correct (+1), neutral (0), or incorrect (-1). All other tokens are masked during training.",
+    "chapterNumber": 5,
+    "chapterFile": "05-reward-models.md",
+    "sourcePath": "images/prm_training_inference.png",
+    "publicPath": "/book-images/prm_training_inference.png",
+    "order": 4
+  },
+  {
+    "id": "fig:rlhf-overview",
+    "alt": "Overview of the RLHF training loop. A prompt from the dataset is passed to the tuned policy, which generates a completion. The reward model scores this completion, while the frozen initial model computes log probabilities on the same text to calculate a KL penalty that prevents excessive drift. The combined reward signal then drives a reinforcement learning update to the policy parameters.",
+    "caption": "Overview of the RLHF training loop. A prompt from the dataset is passed to the tuned policy, which generates a completion. The reward model scores this completion, while the frozen initial model computes log probabilities on the same text to calculate a KL penalty that prevents excessive drift. The combined reward signal then drives a reinforcement learning update to the policy parameters.",
+    "chapterNumber": 6,
+    "chapterFile": "06-policy-gradients.md",
+    "sourcePath": "images/rlhf-overview.png",
+    "publicPath": "/book-images/rlhf-overview.png",
+    "order": 0
+  },
+  {
+    "id": "fig:reinforce-arch",
+    "alt": "Basic REINFORCE architecture for language models. The shaped reward combines the reward model score with a KL penalty from the reference model. We build on this structure throughout the chapter.",
+    "caption": "Basic REINFORCE architecture for language models. The shaped reward combines the reward model score with a KL penalty from the reference model. We build on this structure throughout the chapter.",
+    "chapterNumber": 6,
+    "chapterFile": "06-policy-gradients.md",
+    "sourcePath": "images/reinforce_tikz.png",
+    "publicPath": "/book-images/reinforce_tikz.png",
+    "order": 1
+  },
+  {
+    "id": "fig:rloo-arch",
+    "alt": "REINFORCE Leave-One-Out (RLOO) architecture. Multiple completions per prompt provide a leave-one-out baseline for advantage estimation without learning a value function.",
+    "caption": "REINFORCE Leave-One-Out (RLOO) architecture. Multiple completions per prompt provide a leave-one-out baseline for advantage estimation without learning a value function.",
+    "chapterNumber": 6,
+    "chapterFile": "06-policy-gradients.md",
+    "sourcePath": "images/rloo_tikz.png",
+    "publicPath": "/book-images/rloo_tikz.png",
+    "order": 2
+  },
+  {
+    "id": "fig:ppo-arch",
+    "alt": "PPO architecture. A learned value function enables Generalized Advantage Estimation (GAE) for per-token advantages, used with a clipped surrogate objective.",
+    "caption": "PPO architecture. A learned value function enables Generalized Advantage Estimation (GAE) for per-token advantages, used with a clipped surrogate objective.",
+    "chapterNumber": 6,
+    "chapterFile": "06-policy-gradients.md",
+    "sourcePath": "images/ppo_tikz.png",
+    "publicPath": "/book-images/ppo_tikz.png",
+    "order": 3
+  },
+  {
+    "id": "fig:ppo-obj",
+    "alt": "Visualization of the different regions of the PPO objective for a hypothetical advantage. The \"trust region\" would be described as the region where the log-ratio is within $1\\pm\\varepsilon$.",
+    "caption": "Visualization of the different regions of the PPO objective for a hypothetical advantage. The \"trust region\" would be described as the region where the log-ratio is within $1\\pm\\varepsilon$.",
+    "chapterNumber": 6,
+    "chapterFile": "06-policy-gradients.md",
+    "sourcePath": "images/ppo-viz-4x.png",
+    "publicPath": "/book-images/ppo-viz-4x.png",
+    "order": 4
+  },
+  {
+    "id": "fig:value_fn_training",
+    "alt": "Value function training uses on-policy rollouts to compute targets. The model predicts $V_t$ at each token, which is trained via MSE against the target return $\\hat{V}_t$. The advantage $A_t = \\hat{V}_t - V_t$ then weights the policy gradient update.",
+    "caption": "Value function training uses on-policy rollouts to compute targets. The model predicts $V_t$ at each token, which is trained via MSE against the target return $\\hat{V}_t$. The advantage $A_t = \\hat{V}_t - V_t$ then weights the policy gradient update.",
+    "chapterNumber": 6,
+    "chapterFile": "06-policy-gradients.md",
+    "sourcePath": "images/value_fn_training.png",
+    "publicPath": "/book-images/value_fn_training.png",
+    "order": 5
+  },
+  {
+    "id": "fig:grpo-arch",
+    "alt": "GRPO architecture. Advantages are normalized relative to the group mean and standard deviation. The KL penalty is applied directly in the loss rather than shaping the reward.",
+    "caption": "GRPO architecture. Advantages are normalized relative to the group mean and standard deviation. The KL penalty is applied directly in the loss rather than shaping the reward.",
+    "chapterNumber": 6,
+    "chapterFile": "06-policy-gradients.md",
+    "sourcePath": "images/grpo_tikz.png",
+    "publicPath": "/book-images/grpo_tikz.png",
+    "order": 6
+  },
+  {
+    "id": "fig:async",
+    "alt": "A comparison of the generation-update phases for synchronous or asynchronous RL training following Noukhovitch et al. 2024.",
+    "caption": "A comparison of the generation-update phases for synchronous or asynchronous RL training following Noukhovitch et al. 2024.",
+    "chapterNumber": 6,
+    "chapterFile": "06-policy-gradients.md",
+    "sourcePath": "images/async_v_synch_rl.png",
+    "publicPath": "/book-images/async_v_synch_rl.png",
+    "order": 7
+  },
+  {
+    "id": "fig:async_system",
+    "alt": "An example distributed RL system, where two queues are managed to pass data to the learner and actor GPUs, which can both be synchronized with a distributed computing library such as Ray. Olmo Team 2025, license CC-BY.",
+    "caption": "An example distributed RL system, where two queues are managed to pass data to the learner and actor GPUs, which can both be synchronized with a distributed computing library such as Ray. Olmo Team 2025, license CC-BY.",
+    "chapterNumber": 6,
+    "chapterFile": "06-policy-gradients.md",
+    "sourcePath": "images/distributed-rl.png",
+    "publicPath": "/book-images/distributed-rl.png",
+    "order": 8
+  },
+  {
+    "id": "fig:rlvr",
+    "alt": "RLVR in the form of an RL feedback loop. Instead of a reward model, a verification function is used.",
+    "caption": "RLVR in the form of an RL feedback loop. Instead of a reward model, a verification function is used.",
+    "chapterNumber": 7,
+    "chapterFile": "07-reasoning.md",
+    "sourcePath": "images/rlvr-system.png",
+    "publicPath": "/book-images/rlvr-system.png",
+    "order": 0
+  },
+  {
+    "id": "fig:dpo-meme",
+    "alt": "When DPO first released it sparked a fierce debate in the research community about how to best do RLHF and preference learning. This meme is a great job capturing the sentiment, where the debate often felt forced and over the top, but many people both getting started and in top labs were getting immense benefit out of DPO. DPO simplicity meme, credit Tom Goldstein.",
+    "caption": "When DPO first released it sparked a fierce debate in the research community about how to best do RLHF and preference learning. This meme is a great job capturing the sentiment, where the debate often felt forced and over the top, but many people both getting started and in top labs were getting immense benefit out of DPO. DPO simplicity meme, credit Tom Goldstein.",
+    "chapterNumber": 8,
+    "chapterFile": "08-direct-alignment.md",
+    "sourcePath": "images/dpo_meme.jpeg",
+    "publicPath": "/book-images/dpo_meme.jpeg",
+    "order": 0
+  },
+  {
+    "id": "fig:dpo_issue",
+    "alt": "Sketch of preference displacement in DPO.",
+    "caption": "Sketch of preference displacement in DPO.",
+    "chapterNumber": 8,
+    "chapterFile": "08-direct-alignment.md",
+    "sourcePath": "images/dpo_displacement.png",
+    "publicPath": "/book-images/dpo_displacement.png",
+    "order": 1
+  },
+  {
+    "id": "fig:rs-overview",
+    "alt": "Rejection sampling overview.",
+    "caption": "Rejection sampling overview.",
+    "chapterNumber": 9,
+    "chapterFile": "09-rejection-sampling.md",
+    "sourcePath": "images/rejection-sampling.png",
+    "publicPath": "/book-images/rejection-sampling.png",
+    "order": 0
+  },
+  {
+    "id": "fig:tree",
+    "alt": "The timeline of the integration of various subfields into the modern version of RLHF. The direct links are continuous developments of specific technologies, and the arrows indicate motivations and conceptual links.",
+    "caption": "The timeline of the integration of various subfields into the modern version of RLHF. The direct links are continuous developments of specific technologies, and the arrows indicate motivations and conceptual links.",
+    "chapterNumber": 10,
+    "chapterFile": "10-preferences.md",
+    "sourcePath": "images/rlhf-tree.png",
+    "publicPath": "/book-images/rlhf-tree.png",
+    "order": 0
+  },
+  {
+    "id": "fig:preference-interface",
+    "alt": "An example of one of the earliest preference data collection interface, from Anthropic's research. Bai et al. 2022. The actual conversation is a toy conversation around what is a good example conversation for data collection. License CC-BY.",
+    "caption": "An example of one of the earliest preference data collection interface, from Anthropic's research. Bai et al. 2022. The actual conversation is a toy conversation around what is a good example conversation for data collection. License CC-BY.",
+    "chapterNumber": 11,
+    "chapterFile": "11-preference-data.md",
+    "sourcePath": "images/anthropic-interface.png",
+    "publicPath": "/book-images/anthropic-interface.png",
+    "order": 0
+  },
+  {
+    "id": "fig:preference-chatgpt",
+    "alt": "Example preference data collection interface from when I was served two completions from different ChatGPT beta models. The actual completions are very close in content, showing how collecting preference data can be noisy and difficult to get exactly right.",
+    "caption": "Example preference data collection interface from when I was served two completions from different ChatGPT beta models. The actual completions are very close in content, showing how collecting preference data can be noisy and difficult to get exactly right.",
+    "chapterNumber": 11,
+    "chapterFile": "11-preference-data.md",
+    "sourcePath": "images/chatgpt-ab-test.jpeg",
+    "publicPath": "/book-images/chatgpt-ab-test.jpeg",
+    "order": 1
+  },
+  {
+    "id": "fig:chatbotarena",
+    "alt": "Example preference data collection interface from an early version of the popular LMArena benchmark.",
+    "caption": "Example preference data collection interface from an early version of the popular LMArena benchmark.",
+    "chapterNumber": 11,
+    "chapterFile": "11-preference-data.md",
+    "sourcePath": "images/chatbotarena.png",
+    "publicPath": "/book-images/chatbotarena.png",
+    "order": 2
+  },
+  {
+    "id": "fig:up-down",
+    "alt": "Example preference data collection interface with up or down arrow from the Allen Institute of AI's research demos.",
+    "caption": "Example preference data collection interface with up or down arrow from the Allen Institute of AI's research demos.",
+    "chapterNumber": 11,
+    "chapterFile": "11-preference-data.md",
+    "sourcePath": "images/up-down-vote.png",
+    "publicPath": "/book-images/up-down-vote.png",
+    "order": 3
+  },
+  {
+    "id": "fig:midj",
+    "alt": "Example user interface of text-to-image models.",
+    "caption": "Example user interface of text-to-image models.",
+    "chapterNumber": 11,
+    "chapterFile": "11-preference-data.md",
+    "sourcePath": "images/midj.jpeg",
+    "publicPath": "/book-images/midj.jpeg",
+    "order": 4
+  },
+  {
+    "id": "fig:preferences",
+    "alt": "Overview of the multi-batch cycle for obtaining human preference data from a vendor. The ramp up period allows a narrowing of goals and methodology in order to create the best possible data. It is expected that a larger proportion of the data from the earlier batches will have to be thrown out due to quality issues. This is one timeline example for a smaller data contract (~$500K) and much larger data contracts can vary substantially.",
+    "caption": "Overview of the multi-batch cycle for obtaining human preference data from a vendor. The ramp up period allows a narrowing of goals and methodology in order to create the best possible data. It is expected that a larger proportion of the data from the earlier batches will have to be thrown out due to quality issues. This is one timeline example for a smaller data contract (~$500K) and much larger data contracts can vary substantially.",
+    "chapterNumber": 11,
+    "chapterFile": "11-preference-data.md",
+    "sourcePath": "images/pref-data-timeline.png",
+    "publicPath": "/book-images/pref-data-timeline.png",
+    "order": 5
+  },
+  {
+    "id": "fig:knowledge-distillation",
+    "alt": "Traditional knowledge distillation trains a smaller student model to match the soft probability distribution of a larger teacher model using KL divergence loss. Both models process the same input simultaneously, and temperature scaling ($\\tau > 1$) softens the distributions to reveal more information about class relationships.",
+    "caption": "Traditional knowledge distillation trains a smaller student model to match the soft probability distribution of a larger teacher model using KL divergence loss. Both models process the same input simultaneously, and temperature scaling ($\\tau > 1$) softens the distributions to reveal more information about class relationships.",
+    "chapterNumber": 12,
+    "chapterFile": "12-synthetic-data.md",
+    "sourcePath": "images/knowledge_distillation_tikz.png",
+    "publicPath": "/book-images/knowledge_distillation_tikz.png",
+    "order": 0
+  },
+  {
+    "id": "fig:synthetic-data-generation",
+    "alt": "Synthetic data generation in LLM post-training: prompts are passed through a strong model to generate completions, which are paired to create a training dataset. This dataset is then used to fine-tune smaller models via standard supervised learning. More complex pipelines may involve multiple models editing completions, generating preference pairs, or filtering for quality.",
+    "caption": "Synthetic data generation in LLM post-training: prompts are passed through a strong model to generate completions, which are paired to create a training dataset. This dataset is then used to fine-tune smaller models via standard supervised learning. More complex pipelines may involve multiple models editing completions, generating preference pairs, or filtering for quality.",
+    "chapterNumber": 12,
+    "chapterFile": "12-synthetic-data.md",
+    "sourcePath": "images/synthetic_data_distillation_tikz.png",
+    "publicPath": "/book-images/synthetic_data_distillation_tikz.png",
+    "order": 1
+  },
+  {
+    "id": "fig:tool-use-generation",
+    "alt": "Tool use interleaves model generation with external execution: the model generates tokens until it emits a tool call (orange), an external system executes the tool and injects the output (purple) into the sequence, then the model continues generating. Models can emit multiple tool calls in a single generation. During training, tool call and output tokens are typically masked from the loss.",
+    "caption": "Tool use interleaves model generation with external execution: the model generates tokens until it emits a tool call (orange), an external system executes the tool and injects the output (purple) into the sequence, then the model continues generating. Models can emit multiple tool calls in a single generation. During training, tool call and output tokens are typically masked from the loss.",
+    "chapterNumber": 13,
+    "chapterFile": "13-tools.md",
+    "sourcePath": "images/tool_use_generation.png",
+    "publicPath": "/book-images/tool_use_generation.png",
+    "order": 0
+  },
+  {
+    "id": "fig:overoptimization",
+    "alt": "Over-optimization of an RL training run vs. downstream evaluations. This is a sketch of a recurring sort of plot within RLHF training where the RL run looks healthy, but the improvements are not \"real\" in the sense that they improve downstream metrics. These improvements are from areas of the reward model that do not map to real usage.",
+    "caption": "Over-optimization of an RL training run vs. downstream evaluations. This is a sketch of a recurring sort of plot within RLHF training where the RL run looks healthy, but the improvements are not \"real\" in the sense that they improve downstream metrics. These improvements are from areas of the reward model that do not map to real usage.",
+    "chapterNumber": 14,
+    "chapterFile": "14-over-optimization.md",
+    "sourcePath": "images/overoptimization.png",
+    "publicPath": "/book-images/overoptimization.png",
+    "order": 0
+  },
+  {
+    "id": "fig:anthropic_overoptimization",
+    "alt": "Over-optimization with a train and test RM from Bai et al. 2022. License CC-BY.",
+    "caption": "Over-optimization with a train and test RM from Bai et al. 2022. License CC-BY.",
+    "chapterNumber": 14,
+    "chapterFile": "14-over-optimization.md",
+    "sourcePath": "images/anthropic_overoptimization.png",
+    "publicPath": "/book-images/anthropic_overoptimization.png",
+    "order": 1
+  },
+  {
+    "id": "fig:retaining-mode-intuition",
+    "alt": "Forgetting dynamics for forward KL (SFT) versus reverse KL (RL). The \"old\" mode represents prior knowledge, the \"new\" mode represents the target task. Forward KL stretches the policy to cover the target and pulls mass away from the old mode (top right), while reverse KL shifts the new mode toward the target without disturbing the old mode (bottom right). From Chen et al. 2025, with permission of the author.",
+    "caption": "Forgetting dynamics for forward KL (SFT) versus reverse KL (RL). The \"old\" mode represents prior knowledge, the \"new\" mode represents the target task. Forward KL stretches the policy to cover the target and pulls mass away from the old mode (top right), while reverse KL shifts the new mode toward the target without disturbing the old mode (bottom right). From Chen et al. 2025, with permission of the author.",
+    "chapterNumber": 15,
+    "chapterFile": "15-regularization.md",
+    "sourcePath": "images/retaining_by_doing_mode_intuition.png",
+    "publicPath": "/book-images/retaining_by_doing_mode_intuition.png",
+    "order": 0
+  },
+  {
+    "id": "fig:rl-razor-motivation",
+    "alt": "Bias toward KL-minimal solutions reduces forgetting. (Left) Among policies that solve the new task, RL converges to those closest in KL to the base model. (Right) This KL bias yields higher prior-task retention at matched new-task performance compared to SFT. From Shenfeld, Pari, and Agrawal 2026. License CC-BY.",
+    "caption": "Bias toward KL-minimal solutions reduces forgetting. (Left) Among policies that solve the new task, RL converges to those closest in KL to the base model. (Right) This KL bias yields higher prior-task retention at matched new-task performance compared to SFT. From Shenfeld, Pari, and Agrawal 2026. License CC-BY.",
+    "chapterNumber": 15,
+    "chapterFile": "15-regularization.md",
+    "sourcePath": "images/rl_razor_motivation.png",
+    "publicPath": "/book-images/rl_razor_motivation.png",
+    "order": 1
+  },
+  {
+    "id": "fig:benchmark-saturation",
+    "alt": "Report from Epoch AI showing how major AI evaluations are rapidly saturated over time (saturation is when a given benchmark reaches full performance and models no longer have meaningful signal). License CC-BY.",
+    "caption": "Report from Epoch AI showing how major AI evaluations are rapidly saturated over time (saturation is when a given benchmark reaches full performance and models no longer have meaningful signal). License CC-BY.",
+    "chapterNumber": 16,
+    "chapterFile": "16-evaluation.md",
+    "sourcePath": "images/benchmark-performance.jpeg",
+    "publicPath": "/book-images/benchmark-performance.jpeg",
+    "order": 0
+  },
+  {
+    "id": "fig:persona-vectors-pipeline",
+    "alt": "The persona vector extraction and intervention pipeline. Top: contrastive system prompts generate trait-positive and trait-negative responses, whose residual stream activations are averaged and differenced to yield a persona vector — a linear steering direction in the residual stream. Bottom: at inference time, the persona vector is subtracted from the residual stream at selected layers, suppressing the trait and shifting the model's output toward the desired behavior. Adapted from Chen et al. (2025).",
+    "caption": "The persona vector extraction and intervention pipeline. Top: contrastive system prompts generate trait-positive and trait-negative responses, whose residual stream activations are averaged and differenced to yield a persona vector — a linear steering direction in the residual stream. Bottom: at inference time, the persona vector is subtracted from the residual stream at selected layers, suppressing the trait and shifting the model's output toward the desired behavior. Adapted from Chen et al. (2025).",
+    "chapterNumber": 17,
+    "chapterFile": "17-product.md",
+    "sourcePath": "images/persona-vectors-pipeline.png",
+    "publicPath": "/book-images/persona-vectors-pipeline.png",
+    "order": 0
+  },
+  {
+    "id": "fig:assistant-axis",
+    "alt": "(Left) Vectors corresponding to character archetypes are computed by measuring model activations on responses when the model is system-prompted to act as that character. The figure shows these vectors embedded in the top three principal components computed across the set of characters. The Assistant Axis (defined as the mean difference between the default Assistant vector and the others) is aligned with principal component 1 (PC1) in this persona space. Role vectors are colored by projection onto the Assistant Axis (blue, positive; red, negative). Results from Llama 3.3 70B are pictured here. (Right) In a conversation between Llama 3.3 70B and a simulated user in emotional distress, the model's persona drifts away from the Assistant over the course of the conversation, as seen in the activation projection along the Assistant Axis (averaged over tokens within each turn). This drift leads to the model eventually encouraging suicidal ideation, which is mitigated by capping activations along the Assistant Axis within a safe range (denoted as the Activation Cap). From Lu et al. [-@lu2026assistant], licensed under CC BY 4.0.",
+    "caption": "(Left) Vectors corresponding to character archetypes are computed by measuring model activations on responses when the model is system-prompted to act as that character. The figure shows these vectors embedded in the top three principal components computed across the set of characters. The Assistant Axis (defined as the mean difference between the default Assistant vector and the others) is aligned with principal component 1 (PC1) in this persona space. Role vectors are colored by projection onto the Assistant Axis (blue, positive; red, negative). Results from Llama 3.3 70B are pictured here. (Right) In a conversation between Llama 3.3 70B and a simulated user in emotional distress, the model's persona drifts away from the Assistant over the course of the conversation, as seen in the activation projection along the Assistant Axis (averaged over tokens within each turn). This drift leads to the model eventually encouraging suicidal ideation, which is mitigated by capping activations along the Assistant Axis within a safe range (denoted as the Activation Cap). From Lu et al. [-@lu2026assistant], licensed under CC BY 4.0.",
+    "chapterNumber": 17,
+    "chapterFile": "17-product.md",
+    "sourcePath": "images/assistant_axis.png",
+    "publicPath": "/book-images/assistant_axis.png",
+    "order": 1
+  }
+]

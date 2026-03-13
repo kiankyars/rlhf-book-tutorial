@@ -1,0 +1,40 @@
+---
+import StoryboardLayout from "../layouts/StoryboardLayout.astro";
+import { chapterLabel, storyboards } from "../lib/storyboards";
+import { withBase } from "../lib/site";
+---
+
+<StoryboardLayout
+  title="RLHF Storyboards"
+  summary="Diagram-first chapter pages for a concise walkthrough of the RLHF book."
+>
+  <section class="home-hero">
+    <div class="home-copy">
+      <p class="eyebrow">Concise companion</p>
+      <h1>Diagram-first RLHF storyboards</h1>
+      <p class="lede">
+        Each chapter is concise, concept-heavy, image-led, and ends with five
+        reveal-answer review questions.
+      </p>
+    </div>
+    <div class="home-note">
+      <h2>Design rules</h2>
+      <ul>
+        <li>Keep the visuals from the book.</li>
+        <li>Cut textbook-style prose.</li>
+        <li>Use each page as a teaching map, not a wall of text.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card-grid">
+    {storyboards.map((storyboard) => (
+      <a class="chapter-card" href={withBase(`/chapters/${storyboard.slug}/`)}>
+        <p class="eyebrow">{chapterLabel(storyboard.sourceChapters)}</p>
+        <h2>{storyboard.title}</h2>
+        <p>{storyboard.summary}</p>
+        <span>Open storyboard</span>
+      </a>
+    ))}
+  </section>
+</StoryboardLayout>

@@ -1,0 +1,68 @@
+---
+interface Props {
+  current: number;
+}
+
+const { current } = Astro.props;
+
+const stages = [
+  { label: "Foundations", range: "1-3" },
+  { label: "SFT", range: "4" },
+  { label: "Reward Signals", range: "5" },
+  { label: "Policy Optimization", range: "6-9" },
+  { label: "Preferences & Data", range: "10-13" },
+  { label: "Controls & Product", range: "14-17" }
+];
+
+function isActive(range: string) {
+  if (range.includes("-")) {
+    const [start, end] = range.split("-").map(Number);
+    return current >= start && current <= end;
+  }
+
+  return current === Number(range);
+}
+---
+
+<section class="pipeline-map" aria-label="Pipeline map">
+  {stages.map((stage) => (
+    <div class:list={["pipeline-step", isActive(stage.range) && "active"]}>
+      <span>{stage.label}</span>
+      <small>{stage.range}</small>
+    </div>
+  ))}
+</section>
+
+<style>
+  .pipeline-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .pipeline-step {
+    padding: 0.9rem 1rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(147, 91, 45, 0.12);
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .pipeline-step span {
+    font-weight: 700;
+  }
+
+  .pipeline-step small {
+    color: var(--muted);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pipeline-step.active {
+    background: linear-gradient(135deg, rgba(189, 97, 47, 0.16), rgba(235, 184, 92, 0.14));
+    border-color: rgba(189, 97, 47, 0.28);
+    box-shadow: 0 16px 28px rgba(189, 97, 47, 0.14);
+  }
+</style>

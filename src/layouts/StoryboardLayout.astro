@@ -1,0 +1,43 @@
+---
+import "../styles/global.css";
+import "katex/dist/katex.min.css";
+import { withBase } from "../lib/site";
+
+interface Props {
+  title: string;
+  summary?: string;
+}
+
+const { title, summary } = Astro.props;
+const homeHref = withBase("/");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    {summary && <meta name="description" content={summary} />}
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <a href={homeHref} class="brand">
+          <span class="brand-mark">RLHF</span>
+          <span class="brand-copy">
+            <strong>RLHF Storyboards</strong>
+            <small>Diagram-first companion to the RLHF book</small>
+          </span>
+        </a>
+        <nav>
+          <a href={homeHref}>All chapters</a>
+        </nav>
+      </header>
+
+      <main>
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>

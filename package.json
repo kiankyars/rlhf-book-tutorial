@@ -1,0 +1,23 @@
+{
+  "name": "rlhf-book-tutorial",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "sync:figures": "node scripts/sync-book-assets.mjs",
+    "validate:storyboards": "node scripts/validate-storyboards.mjs",
+    "check:figures": "node scripts/check-figure-coverage.mjs",
+    "build": "npm run validate:storyboards && npm run check:figures && astro build",
+    "build:fresh": "npm run sync:figures && npm run build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.2",
+    "astro": "^5.13.5",
+    "katex": "^0.16.22"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2"
+  }
+}
