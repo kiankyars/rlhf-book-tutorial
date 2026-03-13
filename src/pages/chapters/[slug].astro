@@ -25,7 +25,7 @@ const groups = splitFigures(figures, storyboard.sections.length);
 const activeChapter = storyboard.sourceChapters[storyboard.sourceChapters.length - 1];
 ---
 
-<StoryboardLayout title={`${storyboard.title} | RLHF Storyboards`} summary={storyboard.summary}>
+<StoryboardLayout title={`${storyboard.title} | RLHF`} summary={storyboard.summary}>
   <article class="storyboard-page">
     <header class="page-hero">
       <div class="hero-copy">
@@ -36,7 +36,6 @@ const activeChapter = storyboard.sourceChapters[storyboard.sourceChapters.length
       <aside class="hero-aside">
         <p class="eyebrow">Core takeaway</p>
         <p>{storyboard.practice}</p>
-        <a href={withBase(`/chapters/${storyboard.slug}/#review`)}>Jump to review</a>
       </aside>
     </header>
 

@@ -1,7 +1,7 @@
 :root {
-  --bg: #f7efe2;
-  --bg-strong: #f0dfc3;
-  --panel: #fffaf2;
+  --bg: #f3eee4;
+  --bg-strong: #ebe3d4;
+  --panel: #fffdf9;
   --ink: #24160d;
   --ink-soft: #433327;
   --muted: #775d48;
@@ -22,9 +22,7 @@ body {
   margin: 0;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
   color: var(--ink);
-  background:
-    radial-gradient(circle at top, rgba(242, 196, 124, 0.24), transparent 30%),
-    linear-gradient(180deg, #fbf3e6 0%, #f5ebdd 55%, #efe3d1 100%);
+  background: var(--bg);
   min-height: 100vh;
 }
 
@@ -35,7 +33,7 @@ a {
 .site-shell {
   width: min(1180px, calc(100vw - 2rem));
   margin: 0 auto;
-  padding: 1.25rem 0 3rem;
+  padding: 1rem 0 3rem;
 }
 
 .site-header {
@@ -43,15 +41,11 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 1.15rem;
+  padding: 0.9rem 1rem;
   margin-bottom: 1.25rem;
-  border-radius: 1.5rem;
-  background: rgba(255, 250, 242, 0.78);
+  border-radius: 0.75rem;
+  background: #f7f1e6;
   border: 1px solid var(--line);
-  backdrop-filter: blur(8px);
-  position: sticky;
-  top: 1rem;
-  z-index: 10;
 }
 
 .brand {
@@ -66,8 +60,8 @@ a {
   height: 3rem;
   display: grid;
   place-items: center;
-  border-radius: 1rem;
-  background: linear-gradient(135deg, rgba(188, 91, 48, 0.92), rgba(234, 183, 91, 0.88));
+  border-radius: 0.4rem;
+  background: #d8cab4;
   color: white;
   font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   font-weight: 700;
@@ -115,13 +109,10 @@ h3 {
   display: grid;
   gap: 1.2rem;
   margin-bottom: 1.4rem;
-  padding: 1.55rem;
-  border-radius: 2rem;
-  background:
-    radial-gradient(circle at top right, rgba(188, 91, 48, 0.15), transparent 25%),
-    linear-gradient(180deg, rgba(255, 250, 242, 0.98), rgba(255, 246, 233, 0.95));
+  padding: 1.35rem;
+  border-radius: 0.8rem;
+  background: #faf6ee;
   border: 1px solid var(--line);
-  box-shadow: 0 28px 60px rgba(78, 53, 25, 0.08);
 }
 
 .home-hero h1,
@@ -131,38 +122,16 @@ h3 {
   line-height: 0.95;
 }
 
-.home-note,
 .hero-aside {
-  padding: 1.15rem;
-  border-radius: 1.3rem;
-  background: rgba(255, 255, 255, 0.68);
-  border: 1px solid rgba(112, 74, 40, 0.12);
+  padding: 1rem;
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(112, 74, 40, 0.16);
 }
 
-.home-note h2,
 .hero-aside h2 {
   margin: 0.1rem 0 0.75rem;
   font-size: 1.35rem;
-}
-
-.home-note ul {
-  margin: 0;
-  padding-left: 1.2rem;
-  color: var(--ink-soft);
-  line-height: 1.7;
-}
-
-.hero-aside p:last-of-type {
-  margin-bottom: 1rem;
-}
-
-.hero-aside a {
-  display: inline-flex;
-  padding: 0.65rem 0.95rem;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 700;
-  background: rgba(188, 91, 48, 0.12);
 }
 
 .card-grid {
@@ -176,17 +145,9 @@ h3 {
   gap: 0.9rem;
   padding: 1.25rem;
   text-decoration: none;
-  border-radius: 1.45rem;
-  background:
-    linear-gradient(180deg, rgba(255, 252, 247, 0.98), rgba(255, 247, 237, 0.95));
+  border-radius: 0.75rem;
+  background: rgba(255, 252, 247, 0.98);
   border: 1px solid var(--line);
-  box-shadow: 0 18px 40px rgba(78, 53, 25, 0.06);
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-.chapter-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 24px 48px rgba(78, 53, 25, 0.1);
 }
 
 .chapter-card h2 {

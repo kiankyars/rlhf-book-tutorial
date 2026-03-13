@@ -1,8 +1,8 @@
 <section class="template-card">
   <div class="template-heading">
-    <p class="eyebrow">Companion diagram</p>
+    <p class="eyebrow">Message stack</p>
     <h2>Instruction tuning as a message stack</h2>
-    <p>The chapter has no source figure, so this page uses one helper visual to make the conversation contract explicit while keeping the rest of the page concise.</p>
+    <p>System, user, and assistant roles define the conversation format that supervised fine-tuning teaches the model to follow.</p>
   </div>
 
   <div class="stack">
@@ -25,13 +25,10 @@
   .template-card {
     display: grid;
     gap: 1.35rem;
-    padding: 1.65rem;
-    border-radius: 1.8rem;
-    background:
-      radial-gradient(circle at top left, rgba(32, 129, 118, 0.13), transparent 24%),
-      linear-gradient(180deg, rgba(247, 255, 251, 0.94), rgba(255, 252, 246, 0.96));
-    border: 1px solid rgba(34, 118, 100, 0.16);
-    box-shadow: 0 24px 55px rgba(30, 62, 49, 0.1);
+    padding: 1.35rem;
+    border-radius: 0.8rem;
+    background: rgba(248, 252, 250, 0.94);
+    border: 1px solid rgba(34, 118, 100, 0.18);
   }
 
   .template-heading h2 {
@@ -51,7 +48,7 @@
 
   .stack-card {
     padding: 1rem 1.1rem;
-    border-radius: 1.15rem;
+    border-radius: 0.45rem;
     border: 1px solid rgba(0, 0, 0, 0.08);
     background: rgba(255, 255, 255, 0.88);
   }

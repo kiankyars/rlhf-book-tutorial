@@ -57,7 +57,7 @@
         "answer": "It supplied the conceptual template for learning a reward proxy from comparisons and then optimizing behavior against that learned signal."
       },
       {
-        "question": "What should a viewer leave this page knowing before the rest of the tutorial?",
+        "question": "What should someone leave this page knowing before moving on?",
         "answer": "That RLHF is best understood as a modular post-training pipeline for turning human preferences into better model behavior, not as a single algorithm."
       }
     ]
@@ -824,7 +824,7 @@
         ]
       },
       {
-        "title": "The product loop closes the tutorial",
+        "title": "The product loop closes the circle",
         "points": [
           "The real destination of RLHF is not a leaderboard win. It is a model that behaves well in a product with real users and real feedback loops.",
           "So the entire pipeline should be read backward from UX: what behaviors matter, how will users experience them, and what data will reflect that?",

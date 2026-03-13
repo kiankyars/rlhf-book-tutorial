@@ -12,7 +12,7 @@ const { quiz } = Astro.props;
   <div class="quiz-heading">
     <p class="eyebrow">Review</p>
     <h2>5 quick checks</h2>
-    <p>Use these as a short self-check after the chapter. Click each question to reveal the answer.</p>
+    <p>Questions with revealed answers.</p>
   </div>
 
   <div class="quiz-list">
@@ -34,13 +34,10 @@ const { quiz } = Astro.props;
   .quiz-panel {
     display: grid;
     gap: 1.35rem;
-    padding: 1.75rem;
-    border-radius: 1.8rem;
-    background:
-      linear-gradient(135deg, rgba(188, 91, 48, 0.09), rgba(224, 168, 88, 0.08)),
-      rgba(255, 250, 241, 0.96);
-    border: 1px solid rgba(147, 91, 45, 0.16);
-    box-shadow: 0 26px 60px rgba(68, 42, 17, 0.09);
+    padding: 1.35rem;
+    border-radius: 0.75rem;
+    background: #f8f3ea;
+    border: 1px solid rgba(112, 74, 40, 0.18);
   }
 
   .quiz-heading h2 {
@@ -59,8 +56,8 @@ const { quiz } = Astro.props;
   }
 
   .quiz-item {
-    border-radius: 1.1rem;
-    background: rgba(255, 255, 255, 0.95);
+    border-radius: 0.45rem;
+    background: rgba(255, 255, 255, 0.9);
     border: 1px solid rgba(147, 91, 45, 0.12);
     overflow: clip;
   }
@@ -85,8 +82,8 @@ const { quiz } = Astro.props;
     height: 1.9rem;
     display: inline-grid;
     place-items: center;
-    border-radius: 999px;
-    background: rgba(189, 97, 47, 0.13);
+    border-radius: 0.2rem;
+    background: rgba(189, 97, 47, 0.1);
     color: var(--accent-strong);
     font-size: 0.88rem;
   }
